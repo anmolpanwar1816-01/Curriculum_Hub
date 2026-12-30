@@ -35,7 +35,9 @@ function Navbar() {
   return (
     <>
       <button
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen(!open)}
+        
         className="fixed top-4 left-4 z-50 rounded-lg bg-gray-900 p-2 text-white md:hidden"
       >
         {open ? <X size={24} /> : <Menu size={24} />}
@@ -49,7 +51,7 @@ function Navbar() {
           Campus Curriculum Hub
         </h1>
 
-        <nav className="mt-4 space-y-2 px-3">
+        <nav aria-label="Main navigation" className="mt-4 space-y-2 px-3">          
           {links.map((link) => {
             const Icon = link.icon;
 
